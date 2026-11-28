@@ -8,20 +8,11 @@ using TMPro;
 public class ClickScript : MonoBehaviour
 {
     public static int score = 0; //these are public  
-    public static int ghostsDestroyed = 0; //so that they can be displayed
-    public static int round = 1; //by the 
-    public static int level = 1; //UIManager
-    private GameObject[] spawnedObjects = new GameObject[17];
+    public static int level = 1; //so that they can be displayed by the UIManager
 
     [Header("Text labels")]
-    [SerializeField] private TMP_Text SpawnText;
     [SerializeField] private TMP_Text SceneText;
     [SerializeField] private TMP_Text SceneText2;
-    
-    [Header("Ghosts")]
-    [SerializeField] private GameObject ghost1;
-    [SerializeField] private GameObject ghost2;
-    [SerializeField] private GameObject ghost3;
 
     [Header("Other")]
     [SerializeField] private float rayDistance = 100f;
@@ -30,7 +21,7 @@ public class ClickScript : MonoBehaviour
     void Start()
     {
         //starts the first round so that the rest can be payed for
-        SpawnGhosts();
+        Level1Spawn.SpawnGhosts();
         Debug.Log("Round 1 started!");
     }
 
@@ -61,14 +52,18 @@ public class ClickScript : MonoBehaviour
             //only if the player destroyed more than 12 ghosts.
             if (clickedObject.CompareTag("Spawner"))
             {
-                if (ghostsDestroyed >= 12)
+                if (Level1Spawn.kills <= 0)
                 {
-                    SpawnGhosts();
-                    round++;
-                    ghostsDestroyed = 0;
+                    Level1Spawn.SpawnGhosts();
+                    Level1Spawn.kills = 12;
                     return;
                 }
-                return;
+                if (Level2Spawn.kills <= 0)
+                {
+                    Level2Spawn.SpawnGhosts();
+                    Level2Spawn.kills = 10;
+                    return;
+                }
             }
             //click an object with the "LockedScene" tag to change the
             //tag to "NextScene" only if the score is more than 20.
@@ -79,6 +74,7 @@ public class ClickScript : MonoBehaviour
                     score -= 20;
                     clickedObject.tag = "NextScene";
                     SceneText.text = "LEVEL 2 \n--------->";
+                    Level2Spawn.SpawnGhosts();
                     return;
                 }
                 else if (score >= 5 && level == 2)
@@ -94,16 +90,16 @@ public class ClickScript : MonoBehaviour
             if (clickedObject.CompareTag("NextScene"))
             {
                 GameObject cam = GameObject.FindWithTag("MainCamera");
-                
+
                 if (level == 1)
                 {
                     level++;
-                    cam.transform.position = new Vector3(83.17f, 4.82f, 128.6f);
+                    cam.transform.position = new Vector3(80.2f, 7.6f, 206.5f);
                 }
                 else if (level == 2)
                 {
                     level++;
-                    cam.transform.position = new Vector3(83.17f, 4.82f, 200.6f);
+                    cam.transform.position = new Vector3(81.37f, 3.93f, 309.15f);
                 }
             }
             //click an object with the "PreviousScene" tag to move the position
@@ -118,7 +114,8 @@ public class ClickScript : MonoBehaviour
                 }
                 else if (level == 3)
                 {
-                    level -= 2;
+                    level -= 1;
+                    cam.transform.position = new Vector3(80.2f, 7.6f, 206.5f);
                 }
             }
 
@@ -128,22 +125,46 @@ public class ClickScript : MonoBehaviour
             {
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
-                score ++;
-                ghostsDestroyed++;
+                score++;
+
+                if (level == 1)
+                {
+                    Level1Spawn.kills--;
+                }
+                if (level == 2)
+                {
+                    Level2Spawn.kills--;
+                }
             }
             else if (clickedObject.CompareTag("Fast"))
             {
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
                 score += 3;
-                ghostsDestroyed++;
+
+                if (level == 1)
+                {
+                    Level1Spawn.kills--;
+                }
+                if (level == 2)
+                {
+                    Level2Spawn.kills--;
+                }
             }
             if (clickedObject.CompareTag("Idle"))
             {
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
-                score+= 2;
-                ghostsDestroyed++;
+                score += 2;
+
+                if (level == 1)
+                {
+                    Level1Spawn.kills--;
+                }
+                if (level == 2)
+                {
+                    Level2Spawn.kills--;
+                }
             }
             //if any object with these tags are clicked, the current score
             //either gets subtracted by 1, or if already 0, it equals to
@@ -159,42 +180,5 @@ public class ClickScript : MonoBehaviour
                 Debug.Log("You missed! -1 point");
             }
         }
-    }
-
-    private void SpawnGhosts()
-    {
-        for (int i = 0; i < spawnedObjects.Length; i++)
-        {
-            //clear all previous round ghosts
-            if (spawnedObjects[i] != null)
-            {
-                Destroy(spawnedObjects[i]);
-            }
-
-            if (i == 1) //for an idle ghost
-            {
-                Vector3 IdlespawnPos = new Vector3(Random.Range(55f,25f), 3.31f, Random.Range(52,96));
-                spawnedObjects[i] = Instantiate(ghost3, IdlespawnPos, Quaternion.Euler(0f, 100f, 0f));
-            }
-            if (i == 2) //for a second idle ghost
-            {
-                Vector3 IdlespawnPos2 = new Vector3(Random.Range(55f, 25f), 3.31f, Random.Range(52, 96));
-                spawnedObjects[i] = Instantiate(ghost3, IdlespawnPos2, Quaternion.Euler(0f, 100f, 0f));
-            }
-
-            //creates a spawn position with the z-axis incrementally
-            //changing with each loop so the ghosts end up forming columns
-            Vector3 spawnPos = new Vector3(
-            i * 2f + 40.9f + Random.Range(-0.5f, 0.5f), //x-axis
-            0.27f, //y-axis
-            58.79f + Random.Range(-0.5f, 0.5f) //z-axis
-            );
-
-            //Randomly choose between ghost types
-            GameObject chosenGhost = (Random.Range(0, 2) == 0) ? ghost1 : ghost2;
-            spawnedObjects[i] = Instantiate(chosenGhost, spawnPos, Quaternion.identity);
-        }
-    }
-
-    
+    }    
 }

@@ -36,9 +36,8 @@ public class UIManager : MonoBehaviour
 
     void Update()
     {
-        stats.text = "Level " + ClickScript.level + " [Round " + ClickScript.round + "]" +
-            "\nPoints: " + ClickScript.score + 
-            "\nKills: " + ClickScript.ghostsDestroyed;
+        stats.text = "Level " + ClickScript.level +
+            "\nPoints: " + ClickScript.score;
 
         //creates a cooldown that counts from 5 to 0, including miliseconds, displayed as text UI.
         //once the cooldown is over, the speedMultiplier goes back to normal speed.
