@@ -4,7 +4,7 @@ using UnityEngine;
 public class Level2Spawn : MonoBehaviour
 {
     public static Level2Spawn instance;
-    private static GameObject[] spawnedObjects = new GameObject[20];
+    private static GameObject[] spawnedObjects = new GameObject[17];
     public static int kills = 10;
 
     [Header("Text labels")]
@@ -13,7 +13,6 @@ public class Level2Spawn : MonoBehaviour
     [Header("Ghosts")]
     [SerializeField] private GameObject ghost1;
     [SerializeField] private GameObject ghost2;
-    [SerializeField] private GameObject ghost3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,9 +57,9 @@ public class Level2Spawn : MonoBehaviour
             //creates a spawn position with the z-axis incrementally
             //changing with each loop so the ghosts end up forming columns
             Vector3 spawnPos = new Vector3(
-            i * 2f + 14.74f + Random.Range(-0.5f, 0.5f), //x-axis
+            i * 3f + 17.3f + Random.Range(-0.5f, 0.5f), //x-axis
             0.48f, //y-axis
-            161.46f + Random.Range(-0.5f, 0.5f) //z-axis
+            172.06f + Random.Range(-0.5f, 0.5f) //z-axis
             );
 
             //Randomly choose between ghost types

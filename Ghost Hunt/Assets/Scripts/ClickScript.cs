@@ -55,13 +55,19 @@ public class ClickScript : MonoBehaviour
                 if (Level1Spawn.kills <= 0)
                 {
                     Level1Spawn.SpawnGhosts();
-                    Level1Spawn.kills = 12;
+                    Level1Spawn.kills = 10;
                     return;
                 }
                 if (Level2Spawn.kills <= 0)
                 {
                     Level2Spawn.SpawnGhosts();
                     Level2Spawn.kills = 10;
+                    return;
+                }
+                if (Level3Spawn.kills <= 0)
+                {
+                    Level3Spawn.SpawnGhosts();
+                    Level3Spawn.kills = 10;
                     return;
                 }
             }
@@ -77,11 +83,12 @@ public class ClickScript : MonoBehaviour
                     Level2Spawn.SpawnGhosts();
                     return;
                 }
-                else if (score >= 5 && level == 2)
+                if (score >= 20 && level == 2)
                 {
-                    score -= 5;
+                    score -= 20;
                     clickedObject.tag = "NextScene";
                     SceneText2.text = "LEVEL 3 \n--------->";
+                    Level3Spawn.SpawnGhosts();
                     return;
                 }
             }
@@ -93,13 +100,13 @@ public class ClickScript : MonoBehaviour
 
                 if (level == 1)
                 {
-                    level++;
-                    cam.transform.position = new Vector3(80.2f, 7.6f, 206.5f);
+                    cam.transform.position = new Vector3(81.37f, 7.2f, 196.17f);
+                    level = 2;
                 }
                 else if (level == 2)
                 {
-                    level++;
-                    cam.transform.position = new Vector3(81.37f, 3.93f, 309.15f);
+                    cam.transform.position = new Vector3(89.76f, 7.02f, 275.12f);
+                    level = 3;
                 }
             }
             //click an object with the "PreviousScene" tag to move the position
@@ -109,13 +116,13 @@ public class ClickScript : MonoBehaviour
                 GameObject cam = GameObject.FindWithTag("MainCamera");
                 if (level == 2)
                 {
-                    level -= 1;
-                    cam.transform.position = new Vector3(82.5f, 4.82f, 72.81f);
+                    cam.transform.position = new Vector3(81.37f, 3.93f, 72.81f);
+                    level = 1;
                 }
-                else if (level == 3)
+                if (level == 3)
                 {
-                    level -= 1;
-                    cam.transform.position = new Vector3(80.2f, 7.6f, 206.5f);
+                    cam.transform.position = new Vector3(81.37f, 7.2f, 196.17f);
+                    level = 2;
                 }
             }
 
@@ -135,6 +142,10 @@ public class ClickScript : MonoBehaviour
                 {
                     Level2Spawn.kills--;
                 }
+                if (level == 3)
+                {
+                    Level3Spawn.kills--;
+                }
             }
             else if (clickedObject.CompareTag("Fast"))
             {
@@ -150,6 +161,10 @@ public class ClickScript : MonoBehaviour
                 {
                     Level2Spawn.kills--;
                 }
+                if (level == 3)
+                {
+                    Level3Spawn.kills--;
+                }
             }
             if (clickedObject.CompareTag("Idle"))
             {
@@ -164,6 +179,10 @@ public class ClickScript : MonoBehaviour
                 if (level == 2)
                 {
                     Level2Spawn.kills--;
+                }
+                if (level == 3)
+                {
+                    Level3Spawn.kills--;
                 }
             }
             //if any object with these tags are clicked, the current score
