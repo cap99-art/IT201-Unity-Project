@@ -4,7 +4,7 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
    [Header("Choose speed")]
-   [Range(0, 7)][SerializeField] private float speed = 1; 
+   [Range(0, 7)][SerializeField] private float speed = 1f; 
     public static float speedMultiplier = 1f; //public so that the clickScript can access and change it
     private bool rwall = false;
    private bool lwall = false;
