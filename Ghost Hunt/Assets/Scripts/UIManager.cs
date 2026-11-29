@@ -17,18 +17,18 @@ public class UIManager : MonoBehaviour
     [SerializeField] private AudioSource uiAudio;
 
     // Values stored by the script (not extra GameObjects).
-    private float currentSpeed = 5f;
     private float cooldown = 0;
     private bool soundEnabled = true;
-    private bool audioPaused = false;
-
+   
     private void Start()
 {
+    //enables the toggle if it exists
     if (soundToggle != null)
     {
         soundToggle.isOn = soundEnabled;
     }
 
+    //enables the sound if it exists
     if (uiAudio != null)
     {
         uiAudio.playOnAwake = false;
@@ -42,6 +42,8 @@ public class UIManager : MonoBehaviour
     }
 }
 
+//When the toggle is clicked off, the music gets muted.
+//When the toggle is clicked on, the music gets unmuted.
 public void SetSound(bool enabled)
 {
     soundEnabled = enabled;
@@ -54,11 +56,13 @@ public void SetSound(bool enabled)
 
     void Update()
     {
+        //in every frame, stats are tracked to be displayed as UI
         stats.text = "Level " + ClickScript.level +
             "\nPoints: " + ClickScript.score;
 
-        //creates a cooldown that counts from 5 to 0, including miliseconds, displayed as text UI.
-        //once the cooldown is over, the speedMultiplier goes back to normal speed.
+
+        //Creates a cooldown that counts from 5 to 0, including miliseconds, displayed as text UI.
+        //Once the cooldown is over, the speedMultiplier goes back to normal speed.
         if (cooldown > 0)
         {
             cooldown -= Time.deltaTime;
@@ -84,26 +88,4 @@ public void SetSound(bool enabled)
             Movement.speedMultiplier = 0.1f;
         }
     }
-
-    //public void StartPressed()
-    //{
-    //    currentState = "Playing";
-    //    if (uiAudio != null && uiAudio.clip != null)
-    //    {
-    //        if (audioPaused) uiAudio.UnPause(); // continue from pause position
-    //        else if (!uiAudio.isPlaying) uiAudio.Play(); // start from beginning
-    //    }
-    //    audioPaused = false;
-    //}
-
-    //private float SpeedToPitch(float value)
-    //{
-    //    return Mathf.Lerp(0.5f, 1.5f, Mathf.Clamp01(value / 10f));
-    //}
-
-    //public void SetSound(bool enabled)
-    //{
-    //    soundEnabled = enabled;
-    //    if (uiAudio != null) uiAudio.mute = !enabled;
-    //}
 }

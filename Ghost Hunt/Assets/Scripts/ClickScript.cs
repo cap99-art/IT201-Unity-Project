@@ -3,7 +3,6 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
 public class ClickScript : MonoBehaviour
 {
@@ -17,7 +16,6 @@ public class ClickScript : MonoBehaviour
     [Header("Other")]
     [SerializeField] private float rayDistance = 100f;
 
-    //called once before Update
     void Start()
     {
         //starts the first round so that the rest can be payed for
@@ -25,7 +23,6 @@ public class ClickScript : MonoBehaviour
         Debug.Log("Round 1 started!");
     }
 
-    //called once per frame
     void Update()
     {
         //checks if the left mouse button was clicked in every frame
@@ -35,7 +32,7 @@ public class ClickScript : MonoBehaviour
         }
     }
 
-    //checks for mouse clicking and does something
+    //checks for mouse clicking and outputs something
     //depending on which object the casted ray touches
     private void CheckMouseClick()
     {
@@ -49,9 +46,10 @@ public class ClickScript : MonoBehaviour
             GameObject clickedObject = hit.collider.gameObject;
 
             //click an object with the "Spawner" tag to spawn ghosts as a new round
-            //only if the player destroyed more than 12 ghosts.
+            //only if the player destroyed more than 10 ghosts.
             if (clickedObject.CompareTag("Spawner"))
             {
+                //each level's spawn button will be tracked separately
                 if (Level1Spawn.kills <= 0)
                 {
                     Level1Spawn.SpawnGhosts();
@@ -71,8 +69,9 @@ public class ClickScript : MonoBehaviour
                     return;
                 }
             }
-            //click an object with the "LockedScene" tag to change the
-            //tag to "NextScene" only if the score is more than 20.
+
+            //Click an object with the "LockedScene" tag to change the
+            //tag to "NextScene" only if the score is >= 20, separated by levels.
             if (clickedObject.CompareTag("LockedScene"))
             {
                 if (score >= 20 && level == 1)
@@ -92,8 +91,9 @@ public class ClickScript : MonoBehaviour
                     return;
                 }
             }
-            //click an object with the "NextScene" tag to move the position
-            //of the main camera to the next area tracked by the level variable
+
+            //Click an object with the "NextScene" tag to move the position
+            //of the main camera to the next area separated by levels.
             if (clickedObject.CompareTag("NextScene"))
             {
                 GameObject cam = GameObject.FindWithTag("MainCamera");
@@ -109,11 +109,13 @@ public class ClickScript : MonoBehaviour
                     level = 3;
                 }
             }
-            //click an object with the "PreviousScene" tag to move the position
-            //of the main camera to the previous area tracked by the level variable
+
+            //Click an object with the "PreviousScene" tag to move the position
+            //of the main camera to the previous area separated by levels.
             if (clickedObject.CompareTag("PreviousScene"))
             {
                 GameObject cam = GameObject.FindWithTag("MainCamera");
+
                 if (level == 2)
                 {
                     cam.transform.position = new Vector3(81.37f, 3.93f, 72.81f);
@@ -128,41 +130,48 @@ public class ClickScript : MonoBehaviour
 
             //Types of ghosts with different scores. Once an object with
             //the stated tag is clicked, it will add the stats and delete the ghost
+
             if (clickedObject.CompareTag("Slow"))
             {
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
                 score++;
 
+                //subtract the ghost kills depending on which level it was in
                 if (level == 1)
                 {
                     Level1Spawn.kills--;
                 }
                 if (level == 2)
                 {
+                    score++; //bonus for killing in level 2
                     Level2Spawn.kills--;
                 }
                 if (level == 3)
                 {
+                    score+= 1; //bonus for killing in level 3
                     Level3Spawn.kills--;
                 }
             }
-            else if (clickedObject.CompareTag("Fast"))
+            if (clickedObject.CompareTag("Fast"))
             {
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
                 score += 3;
 
+                //subtract the ghost kills depending on which level it was in
                 if (level == 1)
                 {
                     Level1Spawn.kills--;
                 }
                 if (level == 2)
                 {
+                    score++; //bonus for killing in level 
                     Level2Spawn.kills--;
                 }
                 if (level == 3)
                 {
+                    score += 1; //bonus for killing in level 
                     Level3Spawn.kills--;
                 }
             }
@@ -171,24 +180,12 @@ public class ClickScript : MonoBehaviour
                 Debug.Log("You killed a ghost!");
                 Destroy(clickedObject);
                 score += 2;
-
-                if (level == 1)
-                {
-                    Level1Spawn.kills--;
-                }
-                if (level == 2)
-                {
-                    Level2Spawn.kills--;
-                }
-                if (level == 3)
-                {
-                    Level3Spawn.kills--;
-                }
+                Level1Spawn.kills--; //idle ghost only in level 1
             }
-            //if any object with these tags are clicked, the current score
+
+            //If any object with these tags are clicked, the current score
             //either gets subtracted by 1, or if already 0, it equals to
-            //0 so that there are no negative scores.
-            //Outputs the current score in the logs.
+            //0, so that there are no negative scores.
             if (clickedObject.CompareTag("Props") || clickedObject.CompareTag("RightWall") || clickedObject.CompareTag("LeftWall"))
             {
                 score -= 1;

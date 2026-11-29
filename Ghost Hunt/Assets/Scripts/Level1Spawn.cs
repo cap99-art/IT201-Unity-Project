@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Level1Spawn : MonoBehaviour
 {
+    //Allows the static variables to be used in the inspector,
+    //and be referenced in other scripts like the ClickScript.
     public static Level1Spawn instance;
     private static GameObject[] spawnedObjects = new GameObject[17];
     public static int kills = 12;
@@ -15,15 +17,15 @@ public class Level1Spawn : MonoBehaviour
     [SerializeField] private  GameObject ghost2;
     [SerializeField] private  GameObject ghost3;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         instance = this;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        //Every frame, kills are tracked so that the spawn system
+        //can only be used if kills is 0.
         if (kills == 0)
         {
             SpawnText.text = "Start Round \n(ACTIVE)";
@@ -63,7 +65,8 @@ public class Level1Spawn : MonoBehaviour
             58.79f + Random.Range(-0.5f, 0.5f) //z-axis
             );
 
-            //Randomly choose between ghost types
+            //Randomly choose between ghost types but more
+            //likely to spawn ghost 1.
             GameObject chosenGhost = (Random.value < 0.8f) ? instance.ghost1 : instance.ghost2;
             spawnedObjects[i] = Instantiate(chosenGhost, spawnPos, Quaternion.identity);
         }
