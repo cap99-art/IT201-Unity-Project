@@ -8,6 +8,7 @@ public class ClickScript : MonoBehaviour
 {
     public static int score = 0; //these are public  
     public static int level = 1; //so that they can be displayed by the UIManager
+    private Animator anim;
 
     [Header("Text labels")]
     [SerializeField] private TMP_Text SceneText;
@@ -134,8 +135,10 @@ public class ClickScript : MonoBehaviour
             if (clickedObject.CompareTag("Slow"))
             {
                 Debug.Log("You killed a ghost!");
-                Destroy(clickedObject);
                 score++;
+                anim = clickedObject.GetComponent<Animator>();
+                anim.SetInteger("state", 1);
+
 
                 //subtract the ghost kills depending on which level it was in
                 if (level == 1)
@@ -149,7 +152,7 @@ public class ClickScript : MonoBehaviour
                 }
                 if (level == 3)
                 {
-                    score+= 1; //bonus for killing in level 3
+                    score++; //bonus for killing in level 3
                     Level3Spawn.kills--;
                 }
             }
@@ -171,7 +174,7 @@ public class ClickScript : MonoBehaviour
                 }
                 if (level == 3)
                 {
-                    score += 1; //bonus for killing in level 
+                    score ++; //bonus for killing in level 
                     Level3Spawn.kills--;
                 }
             }
