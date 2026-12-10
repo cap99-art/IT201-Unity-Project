@@ -15,6 +15,7 @@ TagManager:
   - Idle
   - Button
   - Props
+  - FirstGhost
   layers:
   - Default
   - TransparentFX

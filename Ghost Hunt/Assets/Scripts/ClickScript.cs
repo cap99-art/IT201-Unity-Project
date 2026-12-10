@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public class ClickScript : MonoBehaviour
 {
     public static int score = 0; //these are public  
-    public static int level = 1; //so that they can be displayed by the UIManager
+    public static int level = 0; //so that they can be displayed by the UIManager
     private Animator anim;
 
     [Header("Text labels")]
@@ -19,9 +19,7 @@ public class ClickScript : MonoBehaviour
 
     void Start()
     {
-        //starts the first round so that the rest can be payed for
-        Level1Spawn.SpawnGhosts();
-        Debug.Log("Round 1 started!");
+
     }
 
     void Update()
@@ -75,6 +73,15 @@ public class ClickScript : MonoBehaviour
             //tag to "NextScene" only if the score is >= 20, separated by levels.
             if (clickedObject.CompareTag("LockedScene"))
             {
+                if (score >= 1 && level == 0)
+                {
+                    score -= 1;
+                    GameObject cam = GameObject.FindWithTag("MainCamera");
+                    cam.transform.position = new Vector3(81.37f, 3.93f, 72.81f);
+                    level = 1;
+                    Level1Spawn.SpawnGhosts();
+                    return;
+                }
                 if (score >= 20 && level == 1)
                 {
                     score -= 20;
@@ -129,16 +136,22 @@ public class ClickScript : MonoBehaviour
                 }
             }
 
-            //Types of ghosts with different scores. Once an object with
-            //the stated tag is clicked, it will add the stats and delete the ghost
+            if (clickedObject.CompareTag("FirstGhost"))
+            {
+                Destroy(clickedObject);
+                score++;
+                //anim = clickedObject.GetComponent<Animator>();
+                //anim.SetInteger("state", 1);
+            }
 
-            if (clickedObject.CompareTag("Slow"))
+                //Types of ghosts with different scores. Once an object with
+                //the stated tag is clicked, it will add the stats and delete the ghost
+
+                if (clickedObject.CompareTag("Slow"))
             {
                 Debug.Log("You killed a ghost!");
+                Destroy(clickedObject);
                 score++;
-                anim = clickedObject.GetComponent<Animator>();
-                anim.SetInteger("state", 1);
-
 
                 //subtract the ghost kills depending on which level it was in
                 if (level == 1)
