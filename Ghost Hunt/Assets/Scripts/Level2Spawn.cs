@@ -15,6 +15,7 @@ public class Level2Spawn : MonoBehaviour
     [Header("Ghosts")]
     [SerializeField] private GameObject ghost1;
     [SerializeField] private GameObject ghost2;
+    [SerializeField] private GameObject ghost3;
 
     void Start()
     {
@@ -43,6 +44,22 @@ public class Level2Spawn : MonoBehaviour
             if (spawnedObjects[i] != null)
             {
                 Destroy(spawnedObjects[i]);
+            }
+
+            if (i == 1) //for a flying ghost
+            {
+                Vector3 IdlespawnPos = new Vector3(Random.Range(19.91f, 60.54f), 0.56f, Random.Range(172.07f, 190.33f));
+                spawnedObjects[i] = Instantiate(instance.ghost3, IdlespawnPos, Quaternion.Euler(0f, 0f, 0f));
+            }
+            if (i == 2) //for a second flying ghost
+            {
+                Vector3 IdlespawnPos2 = new Vector3(Random.Range(19.91f, 60.54f), 0.56f, Random.Range(192.07f, 200.33f));
+                spawnedObjects[i] = Instantiate(instance.ghost3, IdlespawnPos2, Quaternion.Euler(0f, 0f, 0f));
+            }
+            if (i == 3) //for a third flying ghost
+            {
+                Vector3 IdlespawnPos3 = new Vector3(Random.Range(19.91f, 60.54f), 0.56f, Random.Range(208.07f, 214.33f));
+                spawnedObjects[i] = Instantiate(instance.ghost3, IdlespawnPos3, Quaternion.Euler(0f, 0f, 0f));
             }
 
             //creates a spawn position with the z-axis incrementally

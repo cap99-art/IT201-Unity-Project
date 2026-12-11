@@ -73,7 +73,7 @@ public class ClickScript : MonoBehaviour
             //tag to "NextScene" only if the score is >= 20, separated by levels.
             if (clickedObject.CompareTag("LockedScene"))
             {
-                if (score >= 1 && level == 0)
+                if (score >= 1 && level == 0) //tutorial level
                 {
                     score -= 1;
                     GameObject cam = GameObject.FindWithTag("MainCamera");
@@ -82,7 +82,7 @@ public class ClickScript : MonoBehaviour
                     Level1Spawn.SpawnGhosts();
                     return;
                 }
-                if (score >= 20 && level == 1)
+                if (score >= 20 && level == 1) //level 1
                 {
                     score -= 20;
                     clickedObject.tag = "NextScene";
@@ -90,7 +90,7 @@ public class ClickScript : MonoBehaviour
                     Level2Spawn.SpawnGhosts();
                     return;
                 }
-                if (score >= 20 && level == 2)
+                if (score >= 20 && level == 2) //level 2
                 {
                     score -= 20;
                     clickedObject.tag = "NextScene";
@@ -140,8 +140,6 @@ public class ClickScript : MonoBehaviour
             {
                 Destroy(clickedObject);
                 score++;
-                //anim = clickedObject.GetComponent<Animator>();
-                //anim.SetInteger("state", 1);
             }
 
                 //Types of ghosts with different scores. Once an object with
