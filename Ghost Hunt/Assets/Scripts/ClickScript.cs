@@ -17,6 +17,9 @@ public class ClickScript : MonoBehaviour
     [Header("Other")]
     [SerializeField] private float rayDistance = 100f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource clickAudio;
+
     void Start()
     {
 
@@ -206,6 +209,12 @@ public class ClickScript : MonoBehaviour
                 if (score < 0)
                 {
                     score = 0;
+                }
+
+                //play sound on when clicking a object
+                if (clickAudio != null)
+                {
+                    clickAudio.Play();
                 }
                 Debug.Log("You missed! -1 point");
             }
