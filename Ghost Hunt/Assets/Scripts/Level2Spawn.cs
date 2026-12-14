@@ -6,7 +6,7 @@ public class Level2Spawn : MonoBehaviour
     //Allows the static variables to be used in the inspector,
     //and be referenced in other scripts like the ClickScript.
     public static Level2Spawn instance;
-    private static GameObject[] spawnedObjects = new GameObject[17];
+    private static GameObject[] spawnedObjects = new GameObject[22];
     public static int kills = 10;
 
     [Header("Text labels")]
@@ -65,7 +65,7 @@ public class Level2Spawn : MonoBehaviour
             //creates a spawn position with the z-axis incrementally
             //changing with each loop so the ghosts end up forming columns
             Vector3 spawnPos = new Vector3(
-            i * 3f + 17.3f + Random.Range(-0.5f, 0.5f), //x-axis
+            i * 2f + 17.3f + Random.Range(-0.5f, 0.5f), //x-axis
             0.48f, //y-axis
             172.06f + Random.Range(-0.5f, 0.5f) //z-axis
             );
